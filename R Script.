@@ -1,0 +1,52 @@
+R
+# Highridge Construction Company Payment System
+ 
+tryCatch({
+ 
+worker_id <- 1:400
+name <- paste("Worker", worker_id, sep = "_")
+gender <- sample(c("Male", "Female"), 400, replace = TRUE)
+salary <- sample(5000:35000, 400, replace = TRUE)
+ 
+workers <- data.frame(
+worker_id,
+name,
+gender,
+salary
+)
+ 
+cat("HIGHRIDGE CONSTRUCTION COMPANY\n")
+cat("WEEKLY PAYMENT SLIPS\n")
+cat(rep("=", 50), "\n")
+ 
+for (i in 1:nrow(workers)) {
+ 
+employee_level <- "Unassigned"
+ 
+if (workers$salary[i] > 10000 &&
+workers$salary[i] < 20000) {
+ 
+employee_level <- "A1"
+}
+ 
+if (workers$salary[i] > 7500 &&
+workers$salary[i] < 30000 &&
+workers$gender[i] == "Female") {
+ 
+employee_level <- "A5-F"
+}
+ 
+cat("\nPayment Slip\n")
+cat("------------------------------\n")
+cat("Worker ID:", workers$worker_id[i], "\n")
+cat("Name:", workers$name[i], "\n")
+cat("Gender:", workers$gender[i], "\n")
+cat("Salary: $", workers$salary[i], "\n")
+cat("Employee Level:", employee_level, "\n")
+}
+ 
+},
+ 
+error = function(e) {
+cat("Error:", conditionMessage(e), "\n")
+})
